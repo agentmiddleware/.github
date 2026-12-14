@@ -1,6 +1,6 @@
 # Welcome to AMW Preview
 
-Hello. I maintain Agent Middleware (AMW). It is Preview, pre revenue, and I am the solo maintainer.
+Hello. I maintain Agent Middleware (AMW). It is Preview, and I am the solo maintainer.
 
 The gateway source is public under a Fair Source license (FSL-1.1-ALv2). It is source available. The spec, verifier, SDKs, integrations and examples are Apache 2.0.
 

@@ -1,6 +1,6 @@
 # Agent Middleware
 
-Agent Middleware (AMW) is a Preview product. I am the solo maintainer, and it is pre revenue.
+Agent Middleware (AMW) is a Preview product. I am the solo maintainer.
 
 AMW sits in front of tools an agent calls. A scoped permit authorizes a call. A retry with the same key returns the original receipt ID. The gateway source is public under a Fair Source license (FSL-1.1-ALv2). It is source available. The spec, verifier, SDKs, integrations and examples are Apache 2.0.
 
