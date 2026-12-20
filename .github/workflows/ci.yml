@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dependabot-cleanup:
+    name: Dependabot cleanup
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check that the obsolete Dependabot config is absent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method GET "repos/${GITHUB_REPOSITORY}/contents/.github" \
+            -f "ref=${GITHUB_SHA}" |
+            jq -es '
+              length == 1 and (.[0] |
+                type == "array" and all(.[];
+                  type == "object" and (.name | type == "string" and length > 0)
+                  and .name != "dependabot.yml" and .name != "dependabot.yaml"))
+            '
