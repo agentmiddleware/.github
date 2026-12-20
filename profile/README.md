@@ -4,7 +4,7 @@ Agent Middleware (AMW) is a Preview product. I am the solo maintainer.
 
 AMW sits in front of tools an agent calls. A scoped permit authorizes a call.
 
-After a governed call succeeds, an authorized retry of the same request with the same key returns the stored result and original `receipt_id`. If the call is still in progress (`idempotency_in_progress`), retry with the same key. Reusing it for a different payload can return `idempotency_key_reused` without a new dispatch or charge. See [the replay contract](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#the-replay-contract) for details and [when a refusal can be retried](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#opt-in-retries-after-an-effect-free-refusal).
+After a governed call succeeds, an authorized retry of the same request with the same key returns the stored result and original `receipt_id`. If you get `idempotency_in_progress` while the original call is running, retry later with the same key. If a local crash leaves the record held, stop retrying and request operator review. Reusing the key for a different payload can return `idempotency_key_reused` without a new dispatch or charge. See [the replay contract](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#the-replay-contract) for details and [when a refusal can be retried](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#opt-in-retries-after-an-effect-free-refusal).
 
 The gateway source is public under a Fair Source license (FSL-1.1-ALv2). It is source available. The spec, verifier, SDKs, integrations and examples are Apache 2.0.
 
