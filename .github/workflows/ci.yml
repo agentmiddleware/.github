@@ -21,4 +21,9 @@ jobs:
         run: |
           gh api --method GET "repos/${GITHUB_REPOSITORY}/contents/.github" \
             -f "ref=${GITHUB_SHA}" |
-            jq -e 'type == "array" and all(.[]; .name != "dependabot.yml" and .name != "dependabot.yaml")'
+            jq -es '
+              length == 1 and (.[0] |
+                type == "array" and all(.[];
+                  type == "object" and (.name | type == "string" and length > 0)
+                  and .name != "dependabot.yml" and .name != "dependabot.yaml"))
+            '
