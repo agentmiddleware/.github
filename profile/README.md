@@ -4,11 +4,11 @@ Agent Middleware (AMW) is a Preview product. I am the solo maintainer.
 
 AMW sits in front of tools an agent calls. A scoped permit authorizes a call.
 
-Once a governed call has a stored success, an authorized retry of the same request with the same key returns its original receipt ID. A changed request can conflict with that key. AMW can re-evaluate a refusal when it can prove the call had no effect and the deployment allows it. The signed refusal stays in the audit history. See [retry and recovery rules](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#opt-in-retries-after-an-effect-free-refusal).
+After a governed call succeeds, an authorized retry of the same request with the same key returns the stored result and original `receipt_id`. If you get `idempotency_in_progress` while the original call is running, retry later with the same key. If a local crash leaves the record held, stop retrying and request operator review. Reusing the key for a different payload can return `idempotency_key_reused` without a new dispatch or charge. See [the replay contract](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#the-replay-contract) for details and [when a refusal can be retried](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#opt-in-retries-after-an-effect-free-refusal).
 
 The gateway source is public under a Fair Source license (FSL-1.1-ALv2). It is source available. The spec, verifier, SDKs, integrations and examples are Apache 2.0.
 
-A receipt records the gateway’s decision. A remote tool can still produce an uncertain outcome. A remote tool call that fails before dispatch is refunded and its reserved budget is released. If a crash happens after the remote effect, the reconciler later records a delivery_uncertain receipt ID for that call. A crash on a local in process tool can leave a charged record for manual review with no receipt ID.
+A receipt records the gateway’s decision. If a charged call fails before dispatch, check its [refund status](https://github.com/agentmiddleware/agent-middleware/blob/main/gateway/docs/failure-semantics.md#refunds-are-written-at-most-once). A `failed_refunded` receipt confirms the credit was returned. A `failed_unrefunded` result requires reconciliation. If delivery is uncertain, check the original operation before trying again. A local tool crash can leave a charge that needs manual review before a receipt exists.
 
 Start here: [agent-middleware](https://github.com/agentmiddleware/agent-middleware)
 
